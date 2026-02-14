@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Duo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, black, blue);
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 32px 40px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+      max-width: 360px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+
+    .hearts {
+      font-size: 1.8rem;
+      margin-bottom: 18px;
+      animation: floatHearts 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floatHearts {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    #yesBtn {
+      background: #3ccc48;
+      color: black;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+    }
+
+    #noBtn {
+      background: #ff4d6d;
+      color: #fff;
+      font-weight: 500;
+      position: relative;
+    }
+
+    #noBtn:focus {
+      outline: none;
+    }
+
+    .message {
+      margin-top: 18px;
+      font-size: 1rem;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hearts">🎮🕹️👾</div>
+    <h1>Be my Duo?</h1>
+    <p>I promise good times, bad jokes, and definitely not losing.</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💕</button>
+      <button id="noBtn">No 😈</button>
+    </div>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // Make the "No" button run away from the mouse
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("mousemove", moveNoButton);
+
+    function moveNoButton() {
+      const card = document.querySelector(".card");
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // Compute new random position within the card
+      const padding = 10;
+      const maxX = cardRect.width - btnRect.width - padding;
+      const maxY = cardRect.height - btnRect.height - padding - 60; // keep it above message
+
+      let newX = Math.random() * maxX;
+      let newY = Math.random() * maxY;
+
+      // Apply as transform relative to its normal position
+      noBtn.style.position = "absolute";
+      noBtn.style.left = newX + "px";
+      noBtn.style.top = newY + "px";
+    }
+
+    yesBtn.addEventListener("click", () => {
+      message.textContent = "You just made my day. 💗 Now get on and lets play";
+    });
+
+    noBtn.addEventListener("click", () => {
+      // Just in case someone actually manages to click it
+      message.textContent = "Nice try, but you can’t escape love. 😉";
+    });
+  </script>
+</body>
+</html>
